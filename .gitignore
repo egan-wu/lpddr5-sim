@@ -1,0 +1,44 @@
+# CMake build artifacts
+build/
+cmake_build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+
+# Build output
+*.a
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Executables
+test_basic
+test_traffic
+axi_player
+build_test_basic
+build_test_scenarios
+build_test_traffic
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Copilot Chat local settings
+.claude/
+
+# Compiler cache
+*.d
+*.gcov
+*.gcda
+*.gcno
+
+# OS-specific
+Thumbs.db
+.Thumbs.db

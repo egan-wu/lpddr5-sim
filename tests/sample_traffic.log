@@ -1,0 +1,44 @@
+# Sample AXI traffic log
+# Sequential cache-line reads
+ARx 0x00000000 5 0
+ARx 0x00000020 5 0
+ARx 0x00000040 5 0
+ARx 0x00000060 5 0
+ARx 0x00000080 5 0
+ARx 0x000000a0 5 0
+ARx 0x000000c0 5 0
+ARx 0x000000e0 5 0
+
+# Multi-beat burst read (64B beat, 4 beats = 256B)
+ARx 0x00001000 6 3
+
+# Full write, 32B/beat, 1 beat
+AWx 0x00002000 5 0
+
+# Full write, 8B/beat, 8 beats = 64B (spans 2 DRAM granules)
+AWx 0x00003000 3 7
+
+# Strobe write: 4B/beat, 2 beats
+# beat 0: only bytes 0,1 active; beat 1: only bytes 2,3 active
+AWs 0x00004000 2 1
+0011
+1100
+
+# Strobe write: 8B/beat, 4 beats (each beat has partial strobe)
+AWs 0x00005000 3 3
+10101010
+01010101
+11001100
+00110011
+
+# Random-ish reads across different rows/banks
+ARx 0x00100000 5 0
+ARx 0x00200000 5 0
+ARx 0x00300000 5 0
+ARx 0x00400000 5 0
+
+# Sub-granule write: 2B/beat, 1 beat  (should expand to 1 DRAM write of 32B)
+AWx 0x00500000 1 0
+
+# Large sequential read: 32B/beat, 16 beats = 512B = 16 DRAM reads
+ARx 0x00600000 5 15
